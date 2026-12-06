@@ -1,13 +1,22 @@
-# 主入口：只负责三件事
+# 主入口：只负责四件事
 #   1. 加载系统级和用户级片段（config.d/* 按文件名字典序加载）
-#   2. 启动会话服务
-#   3. 把 Wayland / D-Bus 变量写入 D-Bus 激活环境
+#   2. 把 waybar 交给 sway 的 bar 指令管理（开机可靠启动、reload 自动重启）
+#   3. 启动其余会话服务
+#   4. 把 Wayland / D-Bus 变量写入 D-Bus 激活环境
 # 具体内容按职责放在 config.d/ 的各个文件里；不要在入口文件里堆细节。
 
 include /etc/sway/config.d/*
 include ~/.config/sway/config.d/*
 
-# 会话服务由 startup.sh 统一处理：它会先清理上一会话残留，再启动音频/输入法/栏等。
+# waybar 交给 sway 管理：开机时由 sway 核心启动（时机比 exec 可靠），
+# 且 $mod+Shift+c reload 时 sway 会自动重启它。
+# mode invisible 是 swaybar 的占位模式，waybar 自身仍按 ~/.config/waybar/config 显示。
+bar {
+    swaybar_command waybar
+    mode invisible
+}
+
+# 其余会话服务由 startup.sh 处理：清理残留、启动音频/输入法/栏的守护等。
 # 用 exec（只在 sway 启动时执行一次）而不是 exec_always，避免 reload 时重复拉起服务。
 exec ~/.config/sway/scripts/startup.sh
 

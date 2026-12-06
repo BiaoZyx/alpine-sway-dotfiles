@@ -121,12 +121,17 @@ fi
 
 # 输入法
 fcitx5 -d &
+#export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx
+export SDL_IM_MODULE=fcitx
 
 # 剪切板
 wl-paste --watch cliphist store &
 
-# Waybar
-waybar &
+# Waybar 由 sway 的 bar 指令启动（见 config），这里只启动兜底守护：
+# waybar 若意外退出（sway 不会重启它），守护会用 swaymsg exec 补启。
+~/.config/sway/scripts/waybar_daemon.sh &
 
 # 通知服务
 fnott &
