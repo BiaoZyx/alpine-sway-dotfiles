@@ -1,13 +1,14 @@
 #!/bin/sh
 # @file    waybar_daemon.sh
-# @brief   waybar 兜底守护：waybar 若是自己启动失败/中途退出（不是 sway
-#          通过 bar 指令管理的那个），sway 不会把它拉回来。此脚本只做一件事：
-#          发现没有 waybar 时用 swaymsg exec 补启一个，带日志与防风暴。
-#          正常启动时 sway 的 bar 指令已经拉起了 waybar，这里会安静退出。
+# @brief   waybar 兜底守护：确保有且只有一个 waybar，且是由 sway bar 指令
+#          管理的那个（命令行带 "-b bar-0"）。sway 管理的好处是 reload 会
+#          自动重启；此脚本只负责 waybar 意外退出时补启，以及清理多余的
+#          普通实例，避免顶栏出现两条。
 set -u
 
 RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 LOG="$RUNTIME_DIR/waybar.log"
+BAR_ID="bar-0"
 
 # 等 sway IPC 就绪
 i=0
@@ -19,15 +20,31 @@ if ! swaymsg -t get_version >/dev/null 2>&1; then
     exit 0
 fi
 
-# 给 sway 的 bar 指令一点时间先启动 waybar。
+# 清掉所有不是 sway 管理的 waybar（命令行不含 "-b <BAR_ID>"）。
+cleanup_strays() {
+    for p in $(pgrep -x waybar 2>/dev/null); do
+        cmd=$(tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null || printf '')
+        case "$cmd" in
+            *"-b $BAR_ID"*) ;;
+            *)
+                printf '%s removing stray waybar (pid=%s)\n' \
+                    "$(date '+%F %T')" "$p" >>"$LOG"
+                kill -TERM "$p" 2>/dev/null || true
+                ;;
+        esac
+    done
+}
+
+# 给 sway 的 bar 指令一点时间先启动受管理的 waybar。
 sleep 3
 
-# 防风暴：每次补启后等 5 秒再检查，避免配置错误时疯狂重启。
 while :; do
-    if ! pgrep -x waybar >/dev/null 2>&1; then
-        printf '%s waybar missing, relaunching via swaymsg\n' \
+    cleanup_strays
+
+    if ! pgrep -f "waybar -b $BAR_ID" >/dev/null 2>&1; then
+        printf '%s managed waybar missing, relaunching via swaymsg\n' \
             "$(date '+%F %T')" >>"$LOG"
-        swaymsg exec waybar >>"$LOG" 2>&1 || true
+        swaymsg exec "waybar -b $BAR_ID" >>"$LOG" 2>&1 || true
         sleep 5
     else
         sleep 3
@@ -41,6 +58,7 @@ while :; do
             i=$((i + 1))
         done
         if ! swaymsg -t get_version >/dev/null 2>&1; then
+            printf '%s sway gone, waybar daemon exiting\n' "$(date '+%F %T')" >>"$LOG"
             exit 0
         fi
     fi
