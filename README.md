@@ -44,7 +44,9 @@ The main `config` is deliberately tiny: it only loads fragments, starts the sess
     └── theme.sway         # borders, gaps, wallpaper, cursor
 ```
 
-Reusable commands live in `scripts/` instead of being inlined into keybindings: `startup.sh`, `screenshot.sh`, `record.sh`, `sysinfo.sh`, `restart_waybar.sh`, `fuzzel-drun.sh`. That keeps `binds.sway` to a readable "key -> script" mapping.
+Reusable commands live in `scripts/` instead of being inlined into keybindings: `startup.sh`, `screenshot.sh`, `record.sh`, `sysinfo.sh`, `restart_waybar.sh`, `waybar_daemon.sh`, `fuzzel-drun.sh`. That keeps `binds.sway` to a readable "key -> script" mapping.
+
+`sway-session.sh` is the single session entry: it sets `XDG_SESSION_TYPE`/`XDG_CURRENT_DESKTOP` and, when no session bus exists, launches sway under `dbus-run-session` so the whole session shares one clean D-Bus bus. Both login paths use it: `~/.zprofile` on tty1 and `greet.sh` under greetd.
 
 > File extension: Sway's `include config.d/*` does not care about suffixes. `.sway` is just a convention used here; it is not required by Sway.
 
