@@ -20,15 +20,6 @@
         "max-length": 40
     },
 
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        },
-        "tooltip-format": "空闲抑制: {status}"
-    },
-
     "battery": {
         "interval": 30,
         "states": {
