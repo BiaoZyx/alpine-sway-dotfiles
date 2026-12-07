@@ -203,7 +203,11 @@ else
   rec_status="Recording: off"
 fi
 
-tooltip="$mic_status  |  $cam_status  |  $loc_status  |  $scr_status  |  $rec_status"
+# 咖啡因状态（elogind idle inhibitor），与隐私图标同栏展示，便于一眼确认
+caffeine_state=$(cat "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/caffeine.active" 2>/dev/null || printf 'off')
+[ "$caffeine_state" = "on" ] && caf_status="Caffeine: on" || caf_status="Caffeine: off"
+
+tooltip="$mic_status  |  $cam_status  |  $loc_status  |  $scr_status  |  $rec_status  |  $caf_status"
 
 classes="privacydot"
 [ "$mic" -eq 1 ] && classes="$classes mic-on" || classes="$classes mic-off"
