@@ -172,8 +172,8 @@ fi
 [ "$loc" -eq 1 ] && text="${text}<span foreground=\"$blue\">󰌀</span> "
 [ "$scr" -eq 1 ] && text="${text}<span foreground=\"$purple\"></span> "
 [ "$rec" -eq 1 ] && text="${text}<span foreground=\"$red\">●</span> "
-# 咖啡因开启时显示一个杯子图标（青色），与阻止睡眠状态同步
-[ "$caffeine_state" = "on" ] && text="${text}<span foreground=\"#94E2D5\">☕</span> "
+# 咖啡因开启时显示 Nerd Font 眼睛（nf-fa-eye  = 保持清醒），与阻止睡眠状态同步
+[ "$caffeine_state" = "on" ] && text="${text}<span foreground=\"#94E2D5\"></span> "
 text="${text% }"
 
 if [ "$mic_muted" -eq 1 ]; then
