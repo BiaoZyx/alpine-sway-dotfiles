@@ -10,3 +10,8 @@ user-home/.config/qutebrowser/qsettings/
 
 # Vim 自动生成的缓存
 .netrwhist
+
+# core dump
+note: 忽略 core 文件
+core
+core.*
