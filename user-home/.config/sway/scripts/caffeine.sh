@@ -19,7 +19,8 @@ start() {
         sleep infinity >/dev/null 2>&1 &
     echo $! >"$PIDFILE"
     printf 'on' >"$STATE"
-    notify-send -a caffeine '咖啡因已开启' '空闲睡眠已阻止' 2>/dev/null || true
+    pkill -SIGRTMIN+9 -x waybar 2>/dev/null || true
+    notify-send -t 3000 -a caffeine '咖啡因已开启' '空闲睡眠已阻止' 2>/dev/null || true
 }
 
 stop() {
@@ -31,7 +32,8 @@ stop() {
         rm -f "$PIDFILE"
     fi
     printf 'off' >"$STATE"
-    notify-send -a caffeine '咖啡因已关闭' '空闲睡眠恢复正常' 2>/dev/null || true
+    pkill -SIGRTMIN+9 -x waybar 2>/dev/null || true
+    notify-send -t 3000 -a caffeine '咖啡因已关闭' '空闲睡眠恢复正常' 2>/dev/null || true
 }
 
 if [ -f "$STATE" ] && [ "$(cat "$STATE")" = "on" ]; then

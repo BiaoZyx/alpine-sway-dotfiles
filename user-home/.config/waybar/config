@@ -82,7 +82,7 @@
     "custom/privacy": {
         "exec": "~/.config/waybar/scripts/privacy_indicator.sh",
         "return-type": "json",
-        "signal": 8,
+        "signal": 9,
         "interval": 1,
         "format": "{}",
         "tooltip": true,
@@ -108,7 +108,7 @@
         "tooltip": false,
         "exec": "fnottctl list | wc -l | tr -d ' '",
         "interval": 5,
-        "signal": 8
+        "signal": 10
     },
 
     "cpu": {

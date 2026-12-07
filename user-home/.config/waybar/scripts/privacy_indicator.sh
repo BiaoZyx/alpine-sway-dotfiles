@@ -159,6 +159,9 @@ orange="#FF9F0A"
 blue="#0A84FF"
 purple="#9B32FA"
 
+# 咖啡因（elogind idle inhibitor）状态：直接读开关写的文件，保证图标与状态同步
+caffeine_state=$(cat "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/caffeine.active" 2>/dev/null || printf 'off')
+
 text=""
 if [ "$mic_muted" -eq 1 ]; then
   text="${text}<span foreground=\"$red\"></span> "
@@ -169,6 +172,8 @@ fi
 [ "$loc" -eq 1 ] && text="${text}<span foreground=\"$blue\">󰌀</span> "
 [ "$scr" -eq 1 ] && text="${text}<span foreground=\"$purple\"></span> "
 [ "$rec" -eq 1 ] && text="${text}<span foreground=\"$red\">●</span> "
+# 咖啡因开启时显示一个杯子图标（青色），与阻止睡眠状态同步
+[ "$caffeine_state" = "on" ] && text="${text}<span foreground=\"#94E2D5\">☕</span> "
 text="${text% }"
 
 if [ "$mic_muted" -eq 1 ]; then
@@ -203,8 +208,7 @@ else
   rec_status="Recording: off"
 fi
 
-# 咖啡因状态（elogind idle inhibitor），与隐私图标同栏展示，便于一眼确认
-caffeine_state=$(cat "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/caffeine.active" 2>/dev/null || printf 'off')
+# 咖啡因 tooltip 文案（状态已在上方读取）
 [ "$caffeine_state" = "on" ] && caf_status="Caffeine: on" || caf_status="Caffeine: off"
 
 tooltip="$mic_status  |  $cam_status  |  $loc_status  |  $scr_status  |  $rec_status  |  $caf_status"

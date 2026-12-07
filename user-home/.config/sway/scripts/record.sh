@@ -12,19 +12,19 @@ file="$dir/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4"
 case "${1:-}" in
     start)
         mkdir -p "$dir"
-        notify-send "开始录屏" "wf-recorder"
+        notify-send -t 3000 "开始录屏" "wf-recorder"
         exec wf-recorder -f "$file"
         ;;
     area)
         mkdir -p "$dir"
-        notify-send "开始录屏" "wf-recorder"
+        notify-send -t 3000 "开始录屏" "wf-recorder"
         geometry=$(slurp)
         # 用户按 Esc 取消选区时直接退出，不要把空区域交给 wf-recorder
         [ -n "$geometry" ] || exit 0
         exec wf-recorder -g "$geometry" -f "$file"
         ;;
     stop)
-        notify-send "录屏结束" "已保存到 ~/Videos/Screenrecord"
+        notify-send -t 3000 "录屏结束" "已保存到 ~/Videos/Screenrecord"
         pkill -SIGINT -x wf-recorder
         ;;
     *)
