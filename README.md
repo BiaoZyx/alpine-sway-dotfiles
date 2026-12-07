@@ -229,6 +229,7 @@ sway -C -c ~/.config/sway/config
 | `$mod+n` / `$mod+Shift+n` | Dismiss notification / clear all |
 | `$mod+x` | Power menu |
 | `$mod+m` | Toggle microphone mute |
+| `$mod+Shift+i` | Toggle caffeine (block idle suspend via `elogind-inhibit`) |
 | `$mod+i` | System info panel |
 | `$mod+1` … `$mod+0` | Workspace 1 … 10; add Shift to move a window there |
 | `$mod+b/v/s/w/e/f` | Layout: horizontal / vertical / stacked / tabbed / toggle / fullscreen |
