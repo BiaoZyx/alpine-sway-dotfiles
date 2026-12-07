@@ -46,7 +46,7 @@ The main `config` is deliberately tiny: it only loads fragments, starts the sess
 
 Reusable commands live in `scripts/` instead of being inlined into keybindings: `startup.sh`, `screenshot.sh`, `record.sh`, `sysinfo.sh`, `restart_waybar.sh`, `waybar_daemon.sh`, `fuzzel-drun.sh`. That keeps `binds.sway` to a readable "key -> script" mapping.
 
-`sway-session.sh` is the single session entry: it sets `XDG_SESSION_TYPE`/`XDG_CURRENT_DESKTOP` and, when no session bus exists, launches sway under `dbus-run-session` so the whole session shares one clean D-Bus bus. Both login paths use it: `~/.zprofile` on tty1 and `greet.sh` under greetd.
+`sway-session.sh` is the single session entry (from `~/.zprofile` on tty1): it sets `XDG_SESSION_TYPE`/`XDG_CURRENT_DESKTOP` and, when no session bus exists, launches sway under `dbus-run-session` so the whole session shares one clean D-Bus bus.
 
 > File extension: Sway's `include config.d/*` does not care about suffixes. `.sway` is just a convention used here; it is not required by Sway.
 
@@ -74,10 +74,9 @@ Needed for the session, D-Bus, permissions and suspend:
 - `elogind` (`loginctl`, suspend/lock)
 - `polkit-elogind`
 - `udisks2`
-- `greetd` + `greetd-tuigreet` (login manager and its TUI greeter)
 
 ```sh
-doas apk add dbus dbus-x11 seatd doas elogind polkit-elogind udisks2 greetd greetd-tuigreet
+doas apk add dbus dbus-x11 seatd doas elogind polkit-elogind udisks2
 ```
 
 ### Audio
@@ -174,27 +173,18 @@ chmod +x ~/.config/sway/scripts/*.sh ~/.config/waybar/scripts/*.sh ~/.config/qut
 
 Note: qutebrowser's generated files (`autoconfig.yml`, `links.js`, `quickmarks.js`, `qsettings/`) are intentionally ignored and not part of the repo.
 
-Display manager: this repo uses **greetd + tuigreet** only (lightdm is not included). To install its configured greeter:
-
-```sh
-doas cp ./etc/greetd/config.toml ./etc/greetd/greet.sh /etc/greetd/
-doas chmod +x /etc/greetd/greet.sh
-```
-
-The greeter defaults to `sway`, offers a session menu (F3), command menu (F2), power menu (F12), remembers the last username, and greets you with `Hello, <USER>!` once known. It uses a compact purple theme matching sway/waybar.
-
 ## OpenRC services
 
 Alpine uses OpenRC. These services need to be in the `default` runlevel so they come up on every boot (`setup-desktop sway` may already enable some of them):
 
 ```sh
-for svc in dbus elogind polkit seatd udisks2 networkmanager greetd; do doas rc-update add "$svc" default; done
+for svc in dbus elogind polkit seatd udisks2 networkmanager; do doas rc-update add "$svc" default; done
 ```
 
 Start them right now without rebooting:
 
 ```sh
-for svc in dbus elogind polkit seatd udisks2 networkmanager greetd; do doas rc-service "$svc" start; done
+for svc in dbus elogind polkit seatd udisks2 networkmanager; do doas rc-service "$svc" start; done
 ```
 
 Your user must be in the `seat` group for seatd to allow the session:

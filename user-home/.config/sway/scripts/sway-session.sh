@@ -1,10 +1,10 @@
 #!/bin/sh
 # @file    sway-session.sh
 # @brief   Sway 会话的统一入口：确保有一个干净的会话 D-Bus 总线，
-#          再启动 sway。tty1 (.zprofile) 和 greetd (tuigreet) 都走这里。
+#          再启动 sway。由 tty1 的 ~/.zprofile 调用。
 #
-# 已有 DBUS_SESSION_BUS_ADDRESS 时（例如 Display Manager 已经通过 pam 建立
-# 了会话总线）直接复用，不重复起 dbus-run-session。
+# 已有 DBUS_SESSION_BUS_ADDRESS 时（例如已通过 pam 建立了会话总线）
+# 直接复用，不重复起 dbus-run-session。
 
 set -eu
 
