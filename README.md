@@ -86,9 +86,10 @@ Pipewire stack plus the tools used by scripts/waybar (`pw-dump`, `wpctl`, `pactl
 - `alsa-utils`, `pipewire`, `pipewire-alsa`, `pipewire-pulse`, `pipewire-tools`
 - `pulseaudio-utils`, `wireplumber`, `wireplumber-logind`
 - `wayland-pipewire-idle-inhibit`
+- `brightnessctl` (screen brightness keys)
 
 ```sh
-doas apk add alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-tools pulseaudio-utils wireplumber wireplumber-logind wayland-pipewire-idle-inhibit
+doas apk add alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-tools pulseaudio-utils wireplumber wireplumber-logind wayland-pipewire-idle-inhibit brightnessctl
 ```
 
 Optional GUI mixer:
@@ -235,6 +236,8 @@ sway -C -c ~/.config/sway/config
 | `$mod+minus` / `$mod+Shift+minus` | Show scratchpad / move window to scratchpad |
 | `$mod+Alt+L` / `$mod+Shift+S` | Lock / suspend (media is paused first) |
 | `$mod+Shift+c` / `$mod+Shift+e` | Reload sway / exit sway |
+| `XF86AudioMute` / Lower / Raise | Mute / volume down / up (`wpctl @DEFAULT_SINK@`, works while locked) |
+| `XF86MonBrightnessDown/Up` | Screen brightness down/up 5% (`brightnessctl`, works while locked) |
 | `Print` / `Shift+Print` | Screenshot anything / full screen |
 | `Ctrl+Print` / `Ctrl+Shift+Print` | Screenshot active window / selected area |
 | `$mod+Shift+r` / `$mod+Shift+Ctrl+r` | Record full screen / selected area |
