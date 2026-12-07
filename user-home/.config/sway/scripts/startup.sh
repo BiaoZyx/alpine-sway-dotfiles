@@ -34,7 +34,11 @@ bus_ok() {
 }
 
 # ------------------------------
-# D-Bus：复用已有的健康的会话总线；只有在没有可用总线时才新建。
+# D-Bus：正常路径由 sway-session.sh 用 dbus-run-session 建立，
+# DBUS_SESSION_BUS_ADDRESS 会继承到这里。这里只做校验与降级：
+#   1) 继承到可用总线 -> 直接用
+#   2) 没有地址但 /run/user/<uid>/bus 可用（旧方式/elogind） -> 用它
+#   3) 都没有 -> 最后兜底新建一个
 # 绝不 killall -9 dbus-daemon：那会杀死其他应用正在使用的总线。
 # ------------------------------
 if [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] && bus_ok "$DBUS_SESSION_BUS_ADDRESS"; then

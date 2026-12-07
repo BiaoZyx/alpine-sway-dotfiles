@@ -18,7 +18,7 @@ else
 fi
 
 exec tuigreet \
-    --cmd sway \
+    --cmd "/home/xue/.config/sway/scripts/sway-session.sh" \
     --sessions /usr/share/wayland-sessions \
     --kb-command 2 --kb-sessions 3 --kb-power 12 \
     --time --time-format '%Y-%m-%d %H:%M:%S' \
