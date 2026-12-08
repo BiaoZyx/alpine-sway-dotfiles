@@ -44,7 +44,7 @@ The main `config` is deliberately tiny: it only loads fragments, starts the sess
     └── theme.sway         # borders, gaps, wallpaper, cursor
 ```
 
-Reusable commands live in `scripts/` instead of being inlined into keybindings: `startup.sh`, `screenshot.sh`, `record.sh`, `sysinfo.sh`, `restart_waybar.sh`, `waybar_daemon.sh`, `fuzzel-drun.sh`. That keeps `binds.sway` to a readable "key -> script" mapping.
+Reusable commands live in `scripts/` instead of being inlined into keybindings: `startup.sh`, `screenshot.sh`, `record.sh`, `sysinfo.sh`, `suspend.sh`, `caffeine.sh`, `restart_waybar.sh`, `waybar_daemon.sh`, `fuzzel-drun.sh`. That keeps `binds.sway` to a readable "key -> script" mapping.
 
 `sway-session.sh` is the single session entry (from `~/.zprofile` on tty1): it sets `XDG_SESSION_TYPE`/`XDG_CURRENT_DESKTOP` and, when no session bus exists, launches sway under `dbus-run-session` so the whole session shares one clean D-Bus bus.
 
@@ -81,7 +81,7 @@ doas apk add dbus dbus-x11 seatd doas elogind polkit-elogind udisks2
 
 ### Audio
 
-Pipewire stack plus the tools used by scripts/waybar (`pw-dump`, `wpctl`, `pactl`, `amixer`):
+Pipewire stack plus the tools used by scripts/waybar (`pw-dump`, `wpctl`, `pactl`):
 
 - `alsa-utils`, `pipewire`, `pipewire-alsa`, `pipewire-pulse`, `pipewire-tools`
 - `pulseaudio-utils`, `wireplumber`, `wireplumber-logind`
@@ -159,9 +159,8 @@ for d in sway swaylock waybar fuzzel fnott foot fontconfig; do cp -r "./user-hom
 # Optional app configs
 for d in helix qutebrowser; do cp -r "./user-home/.config/$d" ~/.config/; done
 
-# Shell / editor dotfiles
-for f in profile zshrc p10k.zsh fzf.zsh vimrc; do cp "./user-home/.$f" ~/; done
-mkdir -p ~/.vim && cp -r ./user-home/.vim/. ~/.vim/
+# Shell / editor dotfiles（.zprofile 是 tty1 自动启动 sway 的入口，必须复制）
+for f in profile zprofile zshrc p10k.zsh fzf.zsh vimrc; do cp "./user-home/.$f" ~/; done
 
 # Themes, cursor and wallpapers
 mkdir -p ~/.local/share
@@ -171,6 +170,8 @@ mkdir -p ~/Pictures && cp -r ./user-home/Pictures/. ~/Pictures/
 # Make sure the scripts stay executable
 chmod +x ~/.config/sway/scripts/*.sh ~/.config/waybar/scripts/*.sh ~/.config/qutebrowser/userscripts/save_links
 ```
+
+> **Why `.zprofile` matters**: on tty1, the login shell sources `~/.zprofile`, which `exec`s `sway-session.sh` (the session entry that sets up `dbus-run-session` and launches sway). Without copying it, tty1 login will not start the desktop. This repo uses tty1 login only; no display manager is configured.
 
 Note: qutebrowser's generated files (`autoconfig.yml`, `links.js`, `quickmarks.js`, `qsettings/`) are intentionally ignored and not part of the repo.
 
