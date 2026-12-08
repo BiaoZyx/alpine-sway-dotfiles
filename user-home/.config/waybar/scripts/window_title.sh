@@ -28,8 +28,12 @@ if [ -z "$title" ]; then
 fi
 
 if [ -n "$title" ]; then
-    # 有真实标题：截断到 40 字符（与原 max-length 一致）
-    text=$(printf '%s' "$title" | cut -c 1-40)
+    # 有真实标题：超过 40 字符时截断并加省略号（仿原 sway/window 的 max-length）
+    if [ "$(printf '%s' "$title" | wc -m)" -gt 40 ]; then
+        text="$(printf '%s' "$title" | cut -c 1-39)…"
+    else
+        text="$title"
+    fi
     # 清除空状态记忆：下次再进入空工作区时会重新随机选一句
     rm -f "$STATE_FILE" 2>/dev/null || true
 else

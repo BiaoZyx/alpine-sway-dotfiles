@@ -27,8 +27,8 @@
     "battery": {
         "interval": 30,
         "states": {
-            "good": 80,
-            "warning": 50,
+            "good": 85,
+            "warning": 60,
             "critical": 20
         },
         "format": "{icon} {capacity}%",
