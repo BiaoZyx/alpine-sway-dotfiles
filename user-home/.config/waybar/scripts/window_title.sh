@@ -16,6 +16,17 @@ STATE_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/waybar-greetings"
 STATE_FILE="$STATE_DIR/current"
 
 cls="has-title"
+# layer-shell 程序（fuzzel/rofi 等）不出现在 sway 窗口树的焦点节点里，
+# 会被误判成空工作区；这里单独识别，显示程序名而不是俏皮语。
+if [ -z "$title" ]; then
+    for app in fuzzel rofi wfi wmenu; do
+        if pgrep -x "$app" >/dev/null 2>&1; then
+            title="$app"
+            break
+        fi
+    done
+fi
+
 if [ -n "$title" ]; then
     # 有真实标题：截断到 40 字符（与原 max-length 一致）
     text=$(printf '%s' "$title" | cut -c 1-40)

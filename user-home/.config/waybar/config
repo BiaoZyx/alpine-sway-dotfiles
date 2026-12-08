@@ -20,6 +20,7 @@
         "exec": "~/.config/waybar/scripts/window_title.sh",
         "return-type": "json",
         "signal": 11,
+        "interval": 5,
         "format": "{}",
         "tooltip": false
     },
