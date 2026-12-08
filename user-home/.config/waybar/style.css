@@ -131,8 +131,13 @@
     margin: 0 2px;
 }
 
-/* 只有真实窗口标题才显示下划线；俏皮语（no-title）不带 */
-#custom-window_title.has-title { box-shadow: inset 0 -2px 0 @mauve; }
+/* 真实窗口标题保留下划线；俏皮语模块不带下划线 */
+#window { box-shadow: inset 0 -2px 0 @mauve; }
+
+/* 显隐切换：waybar CSS 不支持 display，用 font-size/padding/min-width 归零隐藏 */
+#custom-window_title { font-size: 0; min-width: 0; padding: 0; margin: 0; }
+window#waybar.empty #window { font-size: 0; min-width: 0; padding: 0; margin: 0; box-shadow: none; }
+window#waybar.empty #custom-window_title { font-size: 12px; min-width: 32px; padding: 0 10px; margin: 0 2px; }
 
 /* ========================================
    系统监控 / 网络 / 音量 / 时钟

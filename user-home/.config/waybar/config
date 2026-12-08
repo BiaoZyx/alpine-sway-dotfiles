@@ -5,7 +5,7 @@
     "spacing": 8,
 
     "modules-left": ["sway/workspaces", "custom/layout", "sway/mode", "custom/privacy"],
-    "modules-center": ["custom/window_title"],
+    "modules-center": ["sway/window", "custom/window_title"],
     "modules-right": ["network", "pulseaudio", "cpu", "memory", "clock", "battery", /*"custom/clipman", "custom/notif",*/ "tray", "custom/power"],
 
     "sway/workspaces": {
