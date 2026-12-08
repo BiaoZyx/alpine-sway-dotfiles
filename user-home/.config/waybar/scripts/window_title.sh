@@ -28,12 +28,25 @@ if [ -z "$title" ]; then
 fi
 
 if [ -n "$title" ]; then
-    # 有真实标题：超过 40 字符时截断并加省略号（仿原 sway/window 的 max-length）
-    if [ "$(printf '%s' "$title" | wc -m)" -gt 40 ]; then
-        text="$(printf '%s' "$title" | cut -c 1-39)…"
-    else
-        text="$title"
-    fi
+    # 有真实标题：按“显示宽度”截断（中日韩全角=2，其余=1），保持总宽 40，
+    # 超长时最后一格用 … 代替，避免中文标题被切得参差不齐。
+    text=$(printf '%s' "$title" | python3 -c '
+import sys, unicodedata
+s = sys.stdin.read().rstrip("\n")
+def width(c):
+    return 2 if unicodedata.east_asian_width(c) in ("W", "F") else 1
+total = sum(width(c) for c in s)
+if total <= 40:
+    print(s)
+else:
+    out, used = [], 0
+    for c in s:
+        w = width(c)
+        if used + w > 39:   # 留 1 列给省略号
+            break
+        out.append(c); used += w
+    print("".join(out) + "…")
+')
     # 清除空状态记忆：下次再进入空工作区时会重新随机选一句
     rm -f "$STATE_FILE" 2>/dev/null || true
 else

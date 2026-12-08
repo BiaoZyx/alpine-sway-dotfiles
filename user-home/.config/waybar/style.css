@@ -34,7 +34,7 @@
 #waybar {
     background: @base;
     color: @text;
-    font-family: "JetBrainsMono Nerd Font Propo", "Noto Sans CJK SC", "Noto Color Emoji";
+    font-family: "JetBrainsMono Nerd Font Propo", "Noto Sans Mono CJK SC", "Noto Color Emoji";
     font-size: 10px;
     font-weight: 500;
 
