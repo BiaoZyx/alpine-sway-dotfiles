@@ -163,7 +163,7 @@
 #cpu,
 #memory,
 #battery {
-    min-width: 62px;
+    min-width: 32px;
 }
 
 #cpu:hover,
@@ -313,6 +313,13 @@
 #battery.critical:not(.charging) {
     color: @red;
     box-shadow: inset 0 -2px 0 @red;
+    /* 仅保留这一处动画：低电量时闪烁提醒，其余过渡动画已全部移除 */
+    animation: battery-blink 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes battery-blink {
+    from { background: transparent; }
+    to   { background: @surface2; }
 }
 
 
