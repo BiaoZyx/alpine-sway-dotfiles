@@ -63,6 +63,8 @@ All commands below assume you are in this directory.
 
 All shell scripts use POSIX `sh` (busybox ash is enough); `bash` is **not** required.
 
+`doas setup-desktop sway` (step 2 below) already installs the base Wayland stack plus these: `firefox`, `brightnessctl`, `foot`, `grim`, `sway`, `swaybg`, `swayidle`, `swaylockd`, `wl-clipboard`, `wmenu`, `xwayland`. The sections below list **everything else** these dotfiles need.
+
 ### System
 
 Needed for the session, D-Bus, permissions and suspend:
@@ -81,15 +83,10 @@ doas apk add dbus dbus-x11 seatd doas elogind polkit-elogind udisks2
 
 ### Audio
 
-Pipewire stack plus the tools used by scripts/waybar (`pw-dump`, `wpctl`, `pactl`):
-
-- `alsa-utils`, `pipewire`, `pipewire-alsa`, `pipewire-pulse`, `pipewire-tools`
-- `pulseaudio-utils`, `wireplumber`, `wireplumber-logind`
-- `wayland-pipewire-idle-inhibit`
-- `brightnessctl` (screen brightness keys)
+Pipewire stack plus the tools used by scripts/waybar (`pw-dump`, `wpctl`, `pactl`).
 
 ```sh
-doas apk add alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-tools pulseaudio-utils wireplumber wireplumber-logind wayland-pipewire-idle-inhibit brightnessctl
+doas apk add alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-tools pulseaudio-utils wireplumber wireplumber-logind wayland-pipewire-idle-inhibit
 ```
 
 Optional GUI mixer:
@@ -98,19 +95,12 @@ Optional GUI mixer:
 doas apk add pavucontrol pavucontrol-lang
 ```
 
-### Desktop
+### Desktop extras
 
-Core WM/bar/launcher, screenshot & recording, and helper tools used by the scripts:
-
-- `sway`, `swaybg`, `swayidle`, `swaylock-effects` (provides `swaylock`), `waybar`, `xwayland`
-- `wl-clipboard`, `cliphist`, `fnott`, `fuzzel`
-- `grimshot`, `wf-recorder`, `slurp` (screenshots/recording)
-- `jq` (JSON parsing in waybar scripts), `playerctl` (media keys / pause on lock)
-- `fcitx5` (input method)
-- `xdg-desktop-portal`, `xdg-desktop-portal-wlr` (screen sharing)
+Not covered by `setup-desktop sway`: `waybar`, `fuzzel` (launcher), `fnott` (notifications), `cliphist`, `grimshot`, `wf-recorder`, `slurp` (screenshots/recording), `jq` (JSON in waybar scripts), `playerctl` (media keys / pause on lock), `fcitx5` (input method), `swaylock-effects` (provides `swaylock`), and the screen-sharing portals.
 
 ```sh
-doas apk add sway swaybg swayidle swaylock-effects waybar xwayland wl-clipboard cliphist fnott fuzzel grimshot wf-recorder slurp jq playerctl fcitx5 xdg-desktop-portal xdg-desktop-portal-wlr
+doas apk add waybar fuzzel fnott cliphist grimshot wf-recorder slurp jq playerctl fcitx5 swaylock-effects xdg-desktop-portal xdg-desktop-portal-wlr
 ```
 
 ### Font

@@ -155,7 +155,10 @@ window#waybar.empty #window {
 #network.disconnected { color: @red; }
 
 #pulseaudio { color: @mauve; }
-#pulseaudio.muted { color: @overlay0; }
+#pulseaudio.muted {
+    color: @overlay0;
+    font-size: 14px;   /* 静音喇叭图标（󰝟）默认偏小，单独放大更醒目 */
+}
 
 #clock {
     color: @lavender;

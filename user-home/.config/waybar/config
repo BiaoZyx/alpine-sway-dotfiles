@@ -4,8 +4,8 @@
     "height": 26,
     "spacing": 8,
 
-    "modules-left": ["sway/workspaces", "custom/layout", "sway/mode"],
-    "modules-center": ["custom/privacy", "sway/window"],
+    "modules-left": ["sway/workspaces", "custom/layout", "sway/mode", "custom/privacy"],
+    "modules-center": ["sway/window"],
     "modules-right": ["network", "pulseaudio", "cpu", "memory", "clock", "battery", /*"custom/clipman", "custom/notif",*/ "tray", "custom/power"],
 
     "sway/workspaces": {
