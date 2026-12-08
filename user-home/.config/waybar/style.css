@@ -157,6 +157,15 @@
     box-shadow: inset 0 -2px 0 @mauve;
 }
 
+/* 系统状态模块固定最小宽度，避免百分比位数变化（如 9% → 100%）时整条栏跳动 */
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#battery {
+    min-width: 62px;
+}
+
 #cpu:hover,
 #memory:hover,
 #network:hover,

@@ -29,7 +29,12 @@ while :; do
     msgpid=$!
 
     while IFS= read -r event; do
-        # 用 jq 解析 change 字段，不依赖 JSON 里冒号后是否有空格。
+        # 每个 window/workspace/binding 事件都要刷新窗口标题（工作区切换、
+        # 开关窗口都改变标题），因此先无条件发 SIGRTMIN+11 给 window_title。
+        pkill -SIGRTMIN+11 -x waybar 2>/dev/null || true
+
+        # 布局字母只在真正改变布局时才需要刷新：binding 事件里过滤命令，
+        # 避免普通按键（如切工作区）触发无意义的 layout 重算。
         change=$(printf '%s' "$event" | jq -r '.change // ""' 2>/dev/null || printf '')
         if [ "$change" = "run" ]; then
             cmd=$(printf '%s' "$event" | jq -r '.binding.command // ""' 2>/dev/null || printf '')
