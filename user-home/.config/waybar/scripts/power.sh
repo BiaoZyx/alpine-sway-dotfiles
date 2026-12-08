@@ -23,7 +23,7 @@ for arg in "$@"; do
     esac
 done
 
-choice=$(printf "Lock\nLogout\nSleep\nReboot\nShutdown" | fuzzel --dmenu -p "Power·" --width 16 --lines 5 --minimal-lines $anchor $config_arg)
+choice=$(printf "Lock\nLogout\nSleep\nPoweroff\nReboot" | fuzzel --dmenu -p "Power·" --width 14 --lines 5 --minimal-lines $anchor $config_arg)
 
 if [ -z "$choice" ]; then
     exit 0
