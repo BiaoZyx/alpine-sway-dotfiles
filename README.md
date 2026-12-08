@@ -25,7 +25,7 @@ Privacy indicator (mic muted / camera / location / screen sharing / recording):
 - **Waybar** with workspace/layout indicator (H/V/T/S), privacy indicator (mic mute, camera, location, screen sharing, recording red dot), volume/network/cpu/memory/clock/battery/tray/power, and a system-info panel on `$mod+i`.
 - **Power menu** on `$mod+x` or by clicking the power element; the waybar-triggered one is anchored under the button and closes on focus loss.
 - **Automation**: media is paused before lock/suspend; waybar is restarted after suspend and self-heals if it ever exits; audio services are restarted from a clean state on login. A single `suspend.sh` handles the suspend sequence for the `$mod+Shift+S` key, idle timeout, and power menu.
-  Waybar is launched via Sway's `bar { swaybar_command waybar }` (so reload restarts it) plus `waybar_daemon.sh` (so an unexpected exit is relaunched). Logs go to `$XDG_RUNTIME_DIR/waybar.log`.
+  Waybar is launched via Sway's `bar { swaybar_command waybar }` (so reload restarts it) plus `waybar_daemon.sh` (so an unexpected exit is relaunched). Logs go to `$XDG_RUNTIME_DIR/waybar.log`. Animations are disabled, and the center shows a random playful greeting when the workspace has no window.
 - **Launcher**: fuzzel (app menu, clipboard menu, power menu).
 - **Apps**: foot, fuzzel, fnott, qutebrowser, Helix, cliphist, fcitx5 configs.
 
