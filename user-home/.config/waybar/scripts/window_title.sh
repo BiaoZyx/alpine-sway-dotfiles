@@ -16,13 +16,7 @@ if [ -n "$title" ]; then
     text=$(printf '%s' "$title" | cut -c 1-40)
 else
     cls="no-title"
-    # 空工作区：按工作区编号选一句，同一工作区每次刷新都显示同一句，
-    # 换到另一个空工作区才会换一句（不轮回闪烁）。
-    ws=$(printf '%s' "$TREE" | jq -r '
-      [.. | objects | select(.type == "workspace" and .focused == true)][0].name // "1"
-    ' 2>/dev/null || printf '1')
-    [ -n "$ws" ] || ws=1
-
+    # 空工作区：每次刷新随机挑一句，不固定。
     set -- \
         "Just you and the void. Nice." \
         "Where did all the windows go?" \
@@ -40,11 +34,8 @@ else
         "Minimalism, achieved." \
         "This space intentionally left blank." \
         "Waiting for something wonderful."
-    n=$#
-    idx=$(( (ws % n) + 1 ))
-    # 用 shift 取第 idx 个，避免 eval（更安全）
-    while [ "$idx" -gt 1 ]; do shift; idx=$((idx - 1)); done
-    text=$1
+    # 用 awk srand() 按纳秒时间播种，每次调用结果都不同
+    text=$(printf '%s\n' "$@" | awk 'BEGIN{srand()} {a[NR]=$0} END{print a[int(rand()*NR)+1]}')
 fi
 
 # Pango / JSON 转义：避免标题里的 < > & " \ 破坏 markup 或 JSON
