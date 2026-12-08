@@ -125,11 +125,14 @@
     color: @mauve;
     font-weight: 600;
     background: transparent;
-    box-shadow: inset 0 -2px 0 @mauve;
+    box-shadow: inset 0 -2px 0 transparent;
     padding: 0px 10px;
     font-size: 12px;
     margin: 0 2px;
 }
+
+/* 只有真实窗口标题才显示下划线；俏皮语（no-title）不带 */
+#custom-window_title.has-title { box-shadow: inset 0 -2px 0 @mauve; }
 
 /* ========================================
    系统监控 / 网络 / 音量 / 时钟

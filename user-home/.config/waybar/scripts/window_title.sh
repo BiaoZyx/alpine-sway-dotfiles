@@ -10,10 +10,12 @@ title=$(printf '%s' "$TREE" | jq -r '
   [.. | objects | select(.focused == true and (.name // "") != "" and (.app_id // "") != "")][0].name // ""
 ' 2>/dev/null || printf '')
 
+cls="has-title"
 if [ -n "$title" ]; then
     # 有标题：截断到 40 字符（与原 max-length 一致）
     text=$(printf '%s' "$title" | cut -c 1-40)
 else
+    cls="no-title"
     # 空工作区：按工作区编号选一句，同一工作区每次刷新都显示同一句，
     # 换到另一个空工作区才会换一句（不轮回闪烁）。
     ws=$(printf '%s' "$TREE" | jq -r '
@@ -52,4 +54,4 @@ s = sys.stdin.read().rstrip("\n")
 # 先做成合法 JSON 字符串，再替换 XML 特殊字符（Pango 需要）
 print(json.dumps(html.escape(s, quote=False), ensure_ascii=False)[1:-1])
 ')
-printf '{"text":"%s"}\n' "$text"
+printf '{"text":"%s","class":"%s"}\n' "$text" "$cls"
