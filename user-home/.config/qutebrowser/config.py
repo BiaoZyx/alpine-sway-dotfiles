@@ -217,7 +217,6 @@ c.downloads.position = "bottom"    # 下载栏位置（底部）
 # 新建标签页在当前标签页右边
 c.tabs.new_position.related = 'next'
 
-'''
 # 搜索引擎设置
 c.url.searchengines = {
     "DEFAULT": "https://cn.bing.com/search?q={}",
@@ -227,14 +226,14 @@ c.url.searchengines = {
     "w": "https://en.wikipedia.org/wiki/Special:Search?search={}",
     "github": "https://github.com/search?q={}",
 }
-'''
 c.url.searchengines = {
     "DEFAULT": "https://www.bing.com/search?q={}"
 }
 
 # 编辑器设置：使用 foot 启动 vim
 c.editor.command = [
-    "/usr/bin/neovide",
+    "foot",
+    "/usr/bin/nvim",
     "+{line}",
     "{file}"
 ]
