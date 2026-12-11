@@ -5,6 +5,6 @@
 # 全屏窗口和正在播放的媒体会阻止自动睡眠。
 # ------------------------------------------------------------
 
-exec swayidle -w timeout 600 ~/.config/sway/scripts/suspend.sh
+exec swayidle -w timeout 600 '~/.config/sway/scripts/suspend.sh idle'
 for_window [app_id="^.*"] inhibit_idle fullscreen  # 有应用全屏阻止睡眠
 exec wayland-pipewire-idle-inhibit                 # 有媒体播放阻止睡眠
