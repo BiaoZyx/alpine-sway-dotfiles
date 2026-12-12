@@ -16,6 +16,11 @@
         "on-scroll-down": "swaymsg workspace next"
     },
 
+    "sway/window": {
+        "format": "{}",
+        "max-length": 50
+    },
+
     "custom/window_title": {
         "exec": "~/.config/waybar/scripts/window_title.sh",
         "return-type": "json",
